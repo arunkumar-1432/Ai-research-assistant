@@ -261,7 +261,7 @@ Choose and add an appropriate open-source license, such as the MIT License, befo
 
 **Your Name**
 
-GitHub: https://github.com/YOUR-USERNAME
+GitHub: [https://github.com/YOUR-USERNAME](https://github.com/)
 
 ---
 
