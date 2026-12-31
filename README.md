@@ -259,7 +259,7 @@ Choose and add an appropriate open-source license, such as the MIT License, befo
 
 ## 👨‍💻 Author
 
-**Your Name**
+**Arun Kumar P**
 
 GitHub: https://github.com/
 
