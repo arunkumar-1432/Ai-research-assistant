@@ -1,270 +1,173 @@
-# AI Research Assistant
+# AI Research Assistant — Starter Project
 
-An intelligent, AI-powered research assistant built with **Python and Streamlit** that helps researchers analyze academic papers, extract meaningful insights, compare research publications, discover related literature, and visualize relationships between research topics.
+A beginner-friendly, runnable foundation for an AI research assistant. It currently supports PDF text extraction, extractive summaries, keyword extraction, heuristic topic classification, TF-IDF semantic-like retrieval, source passages, multi-paper comparison and basic analytics.
 
-The application combines Natural Language Processing (NLP), Machine Learning (ML), semantic search, and Generative AI to make academic research faster, smarter, and more efficient.
+> Important: the starter does **not** yet call a generative LLM, run a trained deep-learning classifier, or perform OCR. Those are planned extension steps below. TF-IDF is lexical retrieval, not true embedding-based semantic search.
 
-## 🚀 Key Features
+## 1. Requirements
 
-### 1. PDF Research Paper Analysis
-- Upload and process multiple PDF research papers.
-- Extract text and document content.
-- Calculate document statistics, including pages and word counts.
-- Generate automatic summaries.
-- Extract important keywords and research topics.
+- Windows 10/11, Linux or macOS
+- Python 3.10–3.12 recommended
+- VS Code
+- Internet connection for installing packages
+- Research papers in PDF format (text-based PDFs work best)
 
-### 2. AI-Powered Research Overview
-- Get an overview of uploaded research papers.
-- Identify important research themes.
-- Explore key findings and relevant information.
-- View research statistics through interactive dashboards.
+## 2. Run on Windows (VS Code)
 
-### 3. Ask Questions About Research Papers
-- Ask questions based on uploaded research documents.
-- Retrieve relevant information from research content.
-- Generate contextual answers using document retrieval.
-- Explore supporting source information.
+1. Extract `AI_Research_Assistant.zip`.
+2. Open the extracted `AI_Research_Assistant` folder in VS Code.
+3. Open **Terminal → New Terminal**.
+4. Create a virtual environment:
 
-### 4. Research Paper Comparison
-- Compare two research papers.
-- Calculate semantic similarity.
-- Identify common and unique keywords.
-- Generate summaries for individual papers.
-- Generate AI-powered comparison insights.
+   ```powershell
+   py -3.11 -m venv .venv
+   ```
 
-### 5. Advanced NLP Analysis
-- Perform Natural Language Processing on extracted research content.
-- Identify named entities.
-- Extract noun phrases.
-- Analyze sentences and processed words.
-- Explore linguistic information from research papers.
+5. Activate it:
 
-### 6. Machine Learning Research Classification
-- Predict research categories using machine learning.
-- Identify the likely subject area of research papers.
-- Display classification results and model information.
+   ```powershell
+   .\.venv\Scripts\Activate.ps1
+   ```
 
-### 7. Semantic Search
-- Search research papers using natural-language queries.
-- Retrieve semantically relevant document sections.
-- Discover related information beyond exact keyword matching.
-- Improve research exploration through meaning-based retrieval.
+   If PowerShell blocks activation, run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`, then activate again.
 
-### 8. Advanced Research Analysis
-- Perform AI-powered research analysis.
-- Generate deeper insights from research content.
-- Explore different analysis types.
-- Support more comprehensive academic investigation.
+6. Install packages:
 
-### 9. Research Report Generator
-- Generate downloadable PDF research reports.
-- Export research information into Excel.
-- Organize research findings into structured reports.
-- Support convenient sharing and documentation.
+   ```powershell
+   python -m pip install --upgrade pip
+   pip install -r requirements.txt
+   ```
 
-### 10. Advanced AI Research Intelligence
-- Analyze multiple research papers together.
-- Generate cross-paper research insights.
-- Identify common research themes.
-- Support broader research understanding.
+7. Start the app:
 
-### 11. AI Research Discovery
-- Explore research literature.
-- Generate literature discovery insights.
-- Identify connections between selected papers.
-- Support literature review activities.
+   ```powershell
+   python -m streamlit run app.py
+   ```
 
-### 12. Research Knowledge Graph
-- Visualize connections between research papers and keywords.
-- Identify common research topics.
-- Explore paper-to-keyword relationships.
-- Display keyword frequency and paper connectivity.
-- Download graph relationship data as CSV.
-- Explore shared and paper-specific keywords.
+8. Open the local URL printed in the terminal (usually `http://localhost:8501`).
+9. Upload one or more text-based research-paper PDFs.
 
-### 13. Research Project Management
-- Save research projects.
-- View saved projects.
-- Load previously saved research projects.
-- Export project data as ZIP files.
-- Delete saved research projects.
-- Continue research without starting from scratch.
+Keep the terminal running while using the dashboard. Press `Ctrl+C` in that terminal to stop it.
 
-## 🛠️ Technology Stack
+## 3. What each core component does
 
-| Technology | Purpose |
-|---|---|
-| Python | Core programming language |
-| Streamlit | Interactive web application |
-| Pandas | Data processing and analysis |
-| NumPy | Numerical operations |
-| Plotly | Interactive visualizations |
-| Scikit-learn | Machine learning and similarity analysis |
-| NLP libraries | Text processing and linguistic analysis |
-| Gemini API | AI-powered research capabilities |
-| PyPDF / PDF processing tools | Research paper text extraction |
-| ReportLab | PDF report generation |
-| OpenPyXL | Excel report generation |
+| Component | Purpose | Starter implementation |
+|---|---|---|
+| User interface | Upload and interact | Streamlit |
+| Document processing | Extract PDF pages and chunks | PyMuPDF |
+| NLP | Clean text, keywords, sentence selection | Python text processing |
+| ML | Predict a broad paper category | Rule-based baseline; replace with trained scikit-learn model |
+| Retrieval | Find relevant passages | TF-IDF + cosine similarity |
+| Question answering | Return relevant evidence | Retrieval-based passage answer with page references |
+| Analytics | Compare document length and topics | Pandas + Plotly |
+| Database | Persist users, papers and sessions | Not included yet; add SQLite |
+| Computer vision / OCR | Read scanned pages and figures | Extension: Tesseract + OpenCV |
+| Deep learning / GenAI | Embeddings and generated answers | Extension: Sentence Transformers + LLM API |
 
-## 📁 Project Structure
+## 4. Development roadmap: basic to advanced
+
+### Phase 1 — Foundation (current ZIP)
+- Run the Streamlit dashboard.
+- Upload several PDFs.
+- Check page count and extracted text.
+- Review summary and keywords.
+- Ask questions and inspect retrieved source passages.
+- Compare papers.
+
+### Phase 2 — Stronger document processing
+- Detect scanned PDFs (pages with little or no embedded text).
+- Add OCR using Tesseract (`pytesseract`) and `pdf2image` or PyMuPDF page rendering.
+- Extract metadata: title, authors, abstract, year and DOI.
+- Add table extraction and figure/image previews.
+- Store each page and chunk with file name, page number and document ID.
+
+### Phase 3 — NLP improvements
+- Add spaCy for sentence segmentation and named-entity recognition.
+- Extract author names, institutions, dates, methods, datasets and metrics.
+- Add transformer-based summarization (e.g. a suitable Hugging Face model).
+- Add keyword/keyphrase extraction and citation/reference parsing.
+- Evaluate summaries for factual consistency; never rely on summary alone.
+
+### Phase 4 — Machine learning
+- Build a labelled dataset of paper abstracts and categories.
+- Split data into train/validation/test sets (e.g. 70/15/15).
+- Train TF-IDF + Logistic Regression / Linear SVM as a baseline.
+- Measure precision, recall, macro-F1 and confusion matrix.
+- Compare with a transformer classifier only after the baseline works.
+- Save trained models with joblib and record model version.
+
+### Phase 5 — Embedding search and RAG
+- Install `sentence-transformers` and create embeddings for chunks.
+- Store vectors in FAISS or Chroma, with metadata (paper, page, chunk).
+- Retrieve top-k passages for a user question.
+- Optionally rerank passages with a cross-encoder.
+- Send only retrieved context to an LLM.
+- Require answers to cite paper title and page; say “not found” when evidence is insufficient.
+- Add hybrid BM25 + vector retrieval, query rewriting and multi-document retrieval.
+
+### Phase 6 — Generative AI
+- Connect an LLM provider through environment variables or a secrets manager.
+- Never hardcode API keys or commit `.env` / secrets.
+- Prompt the model to use only supplied context and return citations.
+- Add conversation memory scoped to the current research workspace.
+- Add paper comparison: research question, methods, dataset, results, limitations and future work.
+- Display the retrieved evidence beside each generated answer.
+
+### Phase 7 — Computer vision
+- OCR scanned pages with Tesseract.
+- Use OpenCV for image preprocessing: grayscale, denoise, threshold and deskew.
+- Detect and crop figures/tables; retain page coordinates.
+- For advanced work, explore layout-aware document models (for example, LayoutLM-family models).
+- Treat chart interpretation as a separate feature and validate extracted values.
+
+### Phase 8 — Persistence, security and deployment
+- Add SQLite first; move to PostgreSQL for multi-user deployment.
+- Add authentication and per-user document permissions.
+- Validate file type and size; use safe temporary-file handling.
+- Add audit logs, deletion controls and retention rules.
+- Add automated tests, Docker and deployment to a trusted host.
+
+## 5. Suggested folder structure as the project grows
 
 ```text
 AI_Research_Assistant/
-│
 ├── app.py
 ├── requirements.txt
 ├── README.md
-├── .env
-│
 ├── src/
 │   ├── pdf_processor.py
 │   ├── text_engine.py
 │   ├── retrieval.py
-│   ├── nlp_engine.py
-│   ├── ml_engine.py
-│   ├── advanced_research.py
-│   ├── comparison_engine.py
-│   ├── semantic_engine.py
-│   └── ...
-│
+│   ├── ocr.py              # add in Phase 2 / 7
+│   ├── embeddings.py       # add in Phase 5
+│   ├── rag.py              # add in Phase 5 / 6
+│   ├── classifier.py       # add in Phase 4
+│   └── database.py         # add in Phase 8
 ├── data/
-│   └── ...
-│
-├── saved_projects/
-│   └── ...
-│
-└── ...
+├── models/
+└── tests/
 ```
 
-*Note: The structure above is illustrative. Keep the actual filenames and folders from your project.*
+## 6. Core modules to implement
 
-## ⚙️ Installation and Setup
+1. **Authentication** — signup/login, hashed passwords, user-specific workspaces.
+2. **Paper upload** — PDF validation, metadata and document storage.
+3. **Paper summarization** — abstract, methodology, results, limitations and full-paper summary.
+4. **Question answering** — retrieve passages, generate answer and show citations.
+5. **Research classification** — supervised topic classification and evaluation.
+6. **Semantic search** — vector embeddings, nearest-neighbour retrieval and filters.
+7. **Paper comparison** — compare methods, datasets, findings and limitations.
+8. **OCR and visual analysis** — scanned pages, tables and figures.
+9. **Research library** — tags, notes, saved questions and history.
+10. **Analytics** — topic distribution, publication years, authors and keyword trends.
 
-### Step 1: Clone the Repository
+## 7. Recommended next milestone
 
-```bash
-git clone https://github.com/YOUR-USERNAME/ai-research-assistant.git
-```
+First get Phase 1 running without errors. Then add OCR and metadata extraction before adding an LLM. This order makes debugging easier and ensures that later AI answers have reliable document text and page-level sources.
 
-### Step 2: Navigate to the Project Folder
+## 8. Academic and responsible-use notes
 
-```bash
-cd ai-research-assistant
-```
-
-### Step 3: Create a Virtual Environment
-
-Windows:
-
-```powershell
-python -m venv myenv
-```
-
-### Step 4: Activate the Virtual Environment
-
-Windows PowerShell:
-
-```powershell
-.\myenv\Scripts\Activate.ps1
-```
-
-### Step 5: Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### Step 6: Configure API Credentials
-
-If your project uses the Gemini API, create a `.env` file in the project root and configure your API key.
-
-```env
-GOOGLE_API_KEY=your_gemini_api_key
-```
-
-Use the variable name expected by your project's configuration. Never upload your actual API key or `.env` file to GitHub.
-
-### Step 7: Run the Application
-
-```bash
-streamlit run app.py
-```
-
-The application will open in your browser.
-
-## 📊 Application Capabilities
-
-| Module | Functionality |
-|---|---|
-| PDF Processing | Extract research paper content |
-| Research Overview | Summarize and understand documents |
-| Document Q&A | Ask questions about uploaded papers |
-| Paper Comparison | Compare research publications |
-| NLP Analysis | Extract linguistic insights |
-| ML Prediction | Classify research categories |
-| Semantic Search | Find meaning-based document matches |
-| Advanced Analysis | Generate research insights |
-| Report Generator | Export PDF and Excel reports |
-| AI Research Intelligence | Analyze multiple papers |
-| Literature Discovery | Explore related research |
-| Knowledge Graph | Visualize research relationships |
-| Project Management | Save, load, export and delete projects |
-
-## 🎯 Use Cases
-
-- Academic research and literature reviews.
-- University and college research projects.
-- Research paper summarization.
-- Comparing scientific publications.
-- Discovering research gaps and common themes.
-- Exploring relationships between research topics.
-- Organizing and managing research projects.
-- Supporting students, researchers, and academics.
-
-## 🔒 Security and API Configuration
-
-- Store API keys in environment variables.
-- Do not commit `.env` files or private credentials.
-- Review uploaded documents before sharing generated reports.
-- AI-generated insights should be checked against original research papers.
-
-## 🔮 Future Enhancements
-
-Potential future improvements include:
-
-- Research gap identification.
-- Citation and reference analysis.
-- Automatic bibliography generation.
-- Research trend analysis.
-- Advanced multi-document question answering.
-- More sophisticated knowledge graph exploration.
-- Research collaboration and sharing.
-- Cloud-based project storage.
-- Additional AI model integrations.
-
-## 🤝 Contributing
-
-Contributions, suggestions, and improvements are welcome.
-
-1. Fork the repository.
-2. Create a feature branch.
-3. Implement your changes.
-4. Submit a pull request.
-
-## 📄 License
-
-This project is available for educational and research purposes.
-
-Choose and add an appropriate open-source license, such as the MIT License, before publishing if you intend to permit reuse and modification.
-
-## 👨‍💻 Author
-
-**Your Name**
-
-GitHub: [https://github.com/YOUR-USERNAME](https://github.com/)
-
----
-
-⭐ If you find this project useful, consider giving the repository a star!
-
-**AI Research Assistant — Making Academic Research Smarter with AI.**
+- Do not fabricate citations, authors, results or DOI values.
+- Keep page-level evidence attached to generated claims.
+- Check copyright and institutional rules before uploading or sharing papers.
+- Treat model output as research assistance, not as a substitute for reading the original paper.
